@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishGuard | Phishing Awareness Training | Harini E | CodeAlpha Task 2</title>
+<style>
+:root{--bg:#f8f8ff;--ink:#0f1226;--mut:#5b6078;--line:#e7e6f5;--g:linear-gradient(110deg,#4f46e5,#9333ea 55%,#ec4899);--ok:#16a34a;--bad:#e11d48}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:#f8f8ffcc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-right:auto;color:var(--ink);text-decoration:none;letter-spacing:-.5px}.logo svg{width:32px;height:32px}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:0 10px 24px -10px #7c3aed;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px #7c3aed}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:9px 20px}
+.hero{position:relative;padding:76px 0 70px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.b1{width:380px;height:380px;background:#a78bfa;top:-90px;left:-90px}.b2{width:340px;height:340px;background:#f9a8d4;top:60px;right:-60px}.b3{width:260px;height:260px;background:#93c5fd;bottom:-90px;left:40%}
+.hg{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#5b21b6;margin-bottom:20px}
+h1{font-size:clamp(40px,5.8vw,70px);line-height:1.02;margin:0 0 20px;letter-spacing:-2.5px;font-weight:800}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:520px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:28px;color:var(--mut);font-size:14px;flex-wrap:wrap}.trust b{color:var(--ink)}
+.mock{position:relative;height:390px}
+.mc{position:absolute;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 55px -22px #4f46e55c;padding:18px;font-size:14px}
+.m1{width:320px;top:26px;left:10px;animation:fl 6s ease-in-out infinite}
+.m2{width:260px;bottom:6px;right:0;animation:fl 7s ease-in-out infinite reverse}
+.av{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;margin-right:10px;vertical-align:middle}
+.ln{height:8px;border-radius:4px;background:#ece9fb;margin:9px 0}.ln.s{width:60%}
+.fake{display:inline-block;margin-top:6px;background:#4f46e5;color:#fff;border-radius:9px;padding:7px 15px;font-size:13px}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;box-shadow:0 14px 28px -12px #0004;animation:fl 5s ease-in-out infinite}
+.c1{top:0;right:36px;color:var(--bad)}.c2{bottom:140px;left:0;color:var(--ok);animation-delay:1s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.strip{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:15px 0}
+.strip div{display:inline-block;animation:mq 32s linear infinite;font-weight:700;letter-spacing:3px;font-size:13px}.strip span{margin:0 26px;color:#c4b5fd}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:88px 0}
+.eb{font-size:13px;font-weight:700;letter-spacing:2.5px;color:#7c3aed;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1.4px;line-height:1.08;margin:8px 0 12px}
+.sub{color:var(--mut);font-size:18px;max-width:620px;margin:0 0 38px}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:.25s;position:relative}
+.bc:hover{transform:translateY(-6px);box-shadow:0 26px 42px -24px #4f46e566;border-color:#c4b5fd}
+.ic{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#ede9fe,#fce7f3);display:grid;place-items:center;font-size:25px;margin-bottom:14px}
+.bc h3{margin:0 0 6px;font-size:19px}.bc p{margin:0;color:var(--mut);font-size:15.5px}
+.dk{background:var(--ink);color:#fff}.dk .sub{color:#b9bddc}.dk .eb{color:#c4b5fd}
+.dk .bc{background:#171b3a;border-color:#2a2f5c}.dk .bc p{color:#b9bddc}.dk .ic{background:#252a58}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 0 10px}
+.num{text-align:center;padding:26px 10px;background:#fff;border:1px solid var(--line);border-radius:22px;color:var(--mut);font-size:15px}
+.num b{display:block;font-size:48px;letter-spacing:-2px;color:var(--ink);line-height:1.1}
+.win{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 44px 80px -40px #4f46e577;overflow:hidden}
+.wb{display:flex;align-items:center;gap:8px;padding:14px 22px;border-bottom:1px solid var(--line);background:#fbfaff;font-size:13px;color:var(--mut);font-weight:600}
+.wb i{width:11px;height:11px;border-radius:50%;background:#fca5a5}.wb i:nth-child(2){background:#fde68a}.wb i:nth-child(3){background:#86efac}.wb span{margin-left:10px}
+.in{padding:24px}
+.hud{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:10px}
+.bar{height:7px;background:#eceaf9;border-radius:4px;margin-bottom:18px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);border-radius:4px;transition:.4s}
+.stage{position:relative;background:#f4f2ff;border-radius:20px;padding:22px;min-height:200px}
+.dev{background:#fff;color:#1f2937;border:1px solid #e2e0f3;border-radius:14px;overflow:hidden;font-size:15px}
+.dev .hd{background:#f6f5fc;padding:12px 16px;border-bottom:1px solid #e9e7f6;font-size:14px}
+.dev .bd{padding:16px}.dev .bd p{margin:0 0 10px}.dev a{color:#2563eb;text-decoration:underline;cursor:pointer}
+.dev .cta2,.dev .cta{display:inline-block;background:#2563eb;color:#fff;padding:9px 18px;border-radius:8px;text-decoration:none}
+.att{display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;font-size:13px;background:#f9fafb}
+.phone{max-width:360px;margin:auto;background:#e5e7eb;border-radius:28px;padding:20px;color:#111}
+.phone .sn{text-align:center;font-size:13px;color:#6b7280;margin-bottom:10px}
+.bub{background:#fff;border-radius:18px;padding:12px 14px;font-size:15px;box-shadow:0 1px 2px #0002}.bub a{color:#2563eb;cursor:pointer}
+.br{background:#fff;border:1px solid #e2e0f3;border-radius:14px;overflow:hidden;color:#1f2937}
+.ab{background:#eceaf6;padding:9px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+.ad{background:#fff;border-radius:16px;padding:5px 14px;flex:1;font-family:Consolas,monospace;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{padding:24px;text-align:center}.pg h3{margin:0 0 10px}.pg input{display:block;margin:8px auto;padding:10px;width:70%;max-width:260px;border:1px solid #d1d5db;border-radius:8px}
+#sb{position:absolute;left:22px;bottom:10px;background:var(--ink);color:#fff;font-family:Consolas,monospace;font-size:12.5px;padding:4px 12px;border-radius:999px;opacity:0;transition:.15s;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stamp{display:none;position:absolute;top:12px;right:14px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:1.5px;color:#fff;animation:pop .35s}
+#stamp.bad{background:var(--bad)}#stamp.ok{background:var(--ok)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.acts{display:flex;gap:14px;margin:20px 0 4px;flex-wrap:wrap}
+.acts button{flex:1;min-width:170px;padding:15px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+#bp{border-color:#fda4af;color:var(--bad)}#bp:hover:not(:disabled){background:var(--bad);color:#fff;border-color:var(--bad)}
+#bl{border-color:#86efac;color:var(--ok)}#bl:hover:not(:disabled){background:var(--ok);color:#fff;border-color:var(--ok)}
+.acts button:disabled{opacity:.45;cursor:default}
+#fb{margin-top:16px;background:#faf9ff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:none}
+#fb::before{content:"WHAT GAVE IT AWAY";display:block;font-size:11px;font-weight:800;letter-spacing:2px;color:#7c3aed;margin-bottom:6px}
+#fb ul{margin:8px 0 14px;padding-left:20px;color:var(--mut)}
+.card{background:#faf9ff;border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 6px}
+.badge{border-radius:20px;padding:3px;background:var(--g);max-width:420px;margin:18px auto}
+.badge>*{background:#fff}.badge{display:block}
+.badge h3{margin:0;padding:6px 20px;font-size:30px;font-weight:800}.badge p{margin:0;padding:6px 20px;font-size:20px}.badge small{display:block;padding:18px 20px 4px;letter-spacing:3px;font-weight:800;color:#7c3aed;font-size:12px;border-radius:17px 17px 0 0}
+.badge small:last-child{padding:4px 20px 18px;border-radius:0 0 17px 17px}
+input.nm{border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15px;width:230px;font-family:inherit}
+.bc.done{border-color:#86efac;background:#f0fdf4}.bc.done::after{content:"✔";position:absolute;top:16px;right:18px;color:var(--ok);font-weight:800}
+#g3 .bc{cursor:pointer}
+.tl{border-left:2px solid #ddd6fe;margin-left:10px}
+.ti{position:relative;padding:0 0 28px 28px}.ti::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--bg)}
+.ti b{font-size:18px}.ti p{margin:4px 0 0;color:var(--mut)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:#7c3aed;font-size:22px;line-height:1}details[open] summary::after{content:"−"}
+details p{color:var(--mut);margin:10px 0 0}
+.band{margin:0 24px;border-radius:32px;background:var(--g);color:#fff;text-align:center;padding:64px 24px;position:relative;overflow:hidden}
+.band h2{margin:0 0 10px}.band p{margin:0 0 24px;opacity:.9;font-size:18px}.band .btn{background:#fff;color:#4f46e5;box-shadow:none}
+footer{text-align:center;color:var(--mut);padding:46px 24px;font-size:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.mock{height:360px}.bg{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}nav a.l{display:none}}
+@media(max-width:560px){.bg{grid-template-columns:1fr}.m1{width:270px}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#top"><svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M16 2 28 7v8c0 7-5 12-12 15C9 27 4 22 4 15V7z" fill="url(#lg)"/><path d="M10.5 16l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PhishGuard</a>
+<a class="l" href="#threats">Threats</a><a class="l" href="#sim">Simulator</a><a class="l" href="#habits">Habits</a><a class="l" href="#cases">Cases</a><a class="l" href="#faq">FAQ</a><a class="btn sm" href="#sim">Start training</a></div></nav>
+
+<header class="hero" id="top"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="w hg"><div>
+<span class="pill">🛡️ CodeAlpha Cyber Security Internship · Task 02</span>
+<h1>Don't get hooked.<br>Learn to <span class="gt">spot phishing</span> in minutes.</h1>
+<p class="lead">An interactive training that shows you how real scams look, how attackers manipulate you, and how to stay safe, with hands-on practice.</p>
+<div class="cta"><a class="btn" href="#sim">Start the simulator →</a><a class="btn o" href="#threats">How attacks work</a></div>
+<div class="trust"><span><b>10</b> live case files</span><span><b>Email · SMS · Web</b></span><span><b>No sign-up</b></span></div></div>
+<div class="mock">
+<div class="mc m1"><span class="av">N</span><b>Nexa Bank Security</b><div style="color:#9ca3af;font-size:12px;margin:6px 0">alert@nexabank-secure-verify.com</div><b>Your account has been suspended!</b><div class="ln"></div><div class="ln s"></div><span class="fake">Restore access</span></div>
+<div class="chip c1">⚠ Look-alike domain</div><div class="chip c2">✔ Link inspected</div>
+<div class="mc m2"><b>📱 Text message</b><div class="ln" style="margin-top:12px"></div><div style="color:#6b7280;margin-top:6px">ParcelGo: pay Rs 49 customs fee today…</div></div>
+</div></div></header>
+
+<div class="strip"><div><span>PHISHING</span>•<span>SMISHING</span>•<span>VISHING</span>•<span>WHALING</span>•<span>SPEAR PHISHING</span>•<span>CLONE SITES</span>•<span>QUISHING</span>•<span>PHISHING</span>•<span>SMISHING</span>•<span>VISHING</span>•<span>WHALING</span>•<span>SPEAR PHISHING</span>•<span>CLONE SITES</span>•<span>QUISHING</span>•</div></div>
+
+<section class="s" id="threats"><div class="w"><div class="eb">The threats</div><h2>Six ways attackers reach you</h2>
+<p class="sub">Phishing tricks people into giving away passwords, money or data by pretending to be someone trustworthy.</p><div class="bg" id="g1"></div></div></section>
+
+<section class="s dk"><div class="w"><div class="eb">The psychology</div><h2>How they manipulate you</h2>
+<p class="sub">Attackers target human emotion, not computers. Learn these six triggers and you will see them everywhere.</p><div class="bg" id="g2"></div></div></section>
+
+<section class="s"><div class="w"><div class="nums">
+<div class="num rv"><b data-n="10">0</b>live case files</div><div class="num rv"><b data-n="6">0</b>attack types</div><div class="num rv"><b data-n="6">0</b>manipulation tactics</div><div class="num rv"><b data-n="6">0</b>safe habits</div></div></div></section>
+
+<section class="s" id="sim" style="padding-top:20px"><div class="w"><div class="eb">Interactive quiz</div><h2>Phish or legit?</h2>
+<p class="sub">Inspect each message like a real analyst. <b>Hover over links</b> to see where they truly lead, check the sender, then decide.</p>
+<div class="win"><div class="wb"><i></i><i></i><i></i><span>Inbox simulator</span></div><div class="in">
+<div class="hud"><span id="pos"></span><span id="sc"></span></div><div class="bar"><i id="pb"></i></div>
+<div class="stage"><div id="view"></div><div id="stamp"></div><div id="sb"></div></div>
+<div class="acts" id="acts"><button id="bp">Flag as phishing</button><button id="bl">Mark legitimate</button></div>
+<div id="fb"></div><div id="end"></div></div></div></div></section>
+
+<section class="s" id="habits"><div class="w"><div class="eb">Stay safe</div><h2>Six habits that protect you</h2>
+<p class="sub">Click each card to tick it off as a habit you will follow.</p><div class="bg" id="g3"></div></div></section>
+
+<section class="s" id="cases" style="padding-top:20px"><div class="w"><div class="eb">Real world</div><h2>Famous attacks that started with one click</h2>
+<p class="sub">Even the biggest organisations have been caught out.</p><div class="tl" id="tl"></div></div></section>
+
+<section class="s" id="faq" style="padding-top:20px"><div class="w"><div class="eb">FAQ</div><h2>Quick answers</h2><p class="sub"></p>
+<details><summary>What should I do if I already clicked a phishing link?</summary><p>Do not panic. Change the password from the official site, turn on multi-factor authentication, check recent account activity, and report it to your IT or security team.</p></details>
+<details><summary>Does the padlock mean a website is safe?</summary><p>No. It only means the connection is encrypted. Criminals can get padlocks too, so always read the domain name carefully.</p></details>
+<details><summary>How do I check where a link really goes?</summary><p>Hover over it (or long-press on a phone) to preview the address, then read the domain from right to left up to the first single slash.</p></details>
+<details><summary>Should I ever share an OTP?</summary><p>Never. No genuine bank, courier or company will ask you for your one-time password.</p></details></div></section>
+
+<div class="band"><h2>Ready to test yourself?</h2><p>Ten case files. Five minutes. A badge if you pass.</p><a class="btn" href="#sim">Start the simulator →</a></div>
+<footer>Built by <b style="color:#0f1226">Harini E</b> · CodeAlpha Cyber Security Internship, Task 2 · For education only. All brands and people shown are fictional.</footer>
+<script>
+
+const T={
+"Types":[["Email phishing","Mass emails imitating banks, couriers or IT teams."],["Spear phishing","Personalised emails aimed at one person using details about their job or life."],["Whaling","Attacks on executives who can approve payments."],["Smishing","Phishing by SMS, such as fake delivery or bank alerts."],["Vishing","Phone calls from a fake bank, support agent or authority."],["Fake websites","Copies of real login pages that steal whatever you type."]],
+"Tactics":[["Urgency","Act within 1 hour! Pressure stops you from thinking."],["Fear","Your account is hacked. Panic makes people click."],["Authority","Pretending to be the CEO, police, bank or IT."],["Greed","Prizes, refunds and offers that are too good to be true."],["Curiosity","Unexpected files, photos or who viewed your profile."],["Trust","A colleague asks for a small favour, like gift cards."]],
+"Best practices":[["Pause first","Slow down before clicking any link or attachment."],["Check the sender","Read the real address, not only the display name."],["Hover on links","Preview the true destination before clicking."],["Go direct","Type the website yourself or use a bookmark."],["Use MFA","Multi-factor authentication blocks most stolen passwords."],["Report it","Tell IT or security, then delete the message."]],
+"Real cases":[["RSA breach, 2011","A phishing email with an Excel attachment installed malware at a major security firm."],["US election emails, 2016","Fake Google security alerts stole passwords of political staff."],["Twitter hack, 2020","Attackers phoned employees posing as IT support and took over high-profile accounts."],["Fake invoices, 2013 to 2015","A fraudster invoiced Google and Facebook and collected over $100 million."]]};
+const IC={"Types":["✉️","🎯","🐋","💬","📞","🌐"],"Tactics":["⏰","😨","🎩","🎁","👀","🤝"],"Best practices":["⏸️","🔍","🖱️","⌨️","🔐","🚩"]};
+const E=id=>document.getElementById(id);
+const gr=(id,k)=>E(id).innerHTML=T[k].map((c,n)=>`<div class="bc rv"><div class="ic">${IC[k][n]}</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
+gr("g1","Types");gr("g2","Tactics");gr("g3","Best practices");
+document.querySelectorAll("#g3 .bc").forEach(c=>c.onclick=()=>c.classList.toggle("done"));
+E("tl").innerHTML=T["Real cases"].map(c=>`<div class="ti rv"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const b=e.target.querySelector("[data-n]");if(b&&!b.d){b.d=1;let n=+b.dataset.n,c=0;const t=setInterval(()=>{c++;b.textContent=c;if(c>=n)clearInterval(t)},90)}}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+
+const M=(f,s,b)=>({k:"mail",f,s,b});
+const I=[
+{...M("Nexa Bank Security &lt;alert@nexabank-secure-verify.com&gt;","Action required: your account has been suspended!","<p>Dear Customer,</p><p>We detected unusual activity. Verify your identity within 24 hours or your account will be permanently closed.</p><p><a class='cta' data-u='http://nexabank-secure-verify.com/login'>Restore access</a></p>"),p:1,
+ fl:["Sender domain is nexabank-secure-verify.com, not the bank's real nexabank.com","Threat and 24-hour deadline create panic","Generic greeting: 'Dear Customer'","The link uses http, not https, and goes to the look-alike domain"]},
+{...M("Nexa Bank &lt;statements@nexabank.com&gt;","Your October statement is ready","<p>Hi Alex,</p><p>Your monthly statement is now available. You can view it any time after signing in to the app or website yourself.</p><p><a data-u='https://www.nexabank.com/statements'>nexabank.com/statements</a></p>"),p:0,
+ fl:["Sender domain matches the real nexabank.com","No pressure, no threats and no request for passwords","Greets you by name and the link goes to the genuine domain over https"]},
+{k:"sms",f:"+91 98xxx xx210",b:"ParcelGo: Your parcel is on hold. Pay Rs 49 customs fee today or it will be returned: <a data-u='http://parcelgo-track.top/pay'>parcelgo-track.top/pay</a>",p:1,
+ fl:["Unknown mobile number instead of the courier's official sender ID","Small fee lure to capture your card details","Strange .top domain that is not the courier's site","Urgency: pay today or lose the parcel"]},
+{k:"web",u:"https://nexabank.com.secure-login.net/signin",b:"<h3>Nexa Bank Net Banking</h3><input placeholder='User ID'><input type='password' placeholder='Password'><p><a class='cta' data-u='https://nexabank.com.secure-login.net/signin'>Sign in</a></p>",p:1,
+ fl:["The real domain is the part before the first single slash, read right to left: secure-login.net","'nexabank.com' is only a subdomain placed in front to fool you","The padlock only means encrypted, not trustworthy"]},
+{k:"web",u:"https://www.nexabank.com/login",b:"<h3>Nexa Bank Net Banking</h3><input placeholder='User ID'><input type='password' placeholder='Password'><p><a class='cta' data-u='https://www.nexabank.com/login'>Sign in</a></p>",p:0,
+ fl:["The domain is exactly nexabank.com","HTTPS is used, and you reached it by a known address","No odd characters or extra words in the address"]},
+{...M("Priya Menon (CEO) &lt;priya.menon.ceo@gmail.com&gt;","Urgent favour, keep this confidential","<p>Hi, I am in a meeting and cannot talk. I need 5 gift cards of Rs 5,000 for a client right now. Buy them and send me the codes here. I will repay you today.</p><p>Sent from my iPhone</p>"),p:1,
+ fl:["A CEO using a free Gmail address instead of the company domain","Request for gift cards is a classic scam","Secrecy and urgency stop you from verifying","Verify by calling the person on a known number"]},
+{...M("IT Helpdesk &lt;helpdesk@yourcompany.com&gt;","Scheduled maintenance this Saturday, 10 PM to 12 AM","<p>Hello team,</p><p>The email server will be offline for maintenance on Saturday. No action is needed from you. Please save your work before 10 PM.</p><p>Regards, IT Helpdesk</p>"),p:0,
+ fl:["Sent from the real company domain","No links, no attachments and no request for credentials","Informational only, with no pressure"]},
+{...M("HR Department &lt;hr-update@companyy-hr.com&gt;","Your salary revision letter is attached","<p>Dear employee,</p><p>Please open the attached letter to see your revised salary. Log in with your email password to view it.</p><p><span class='att'>📎 Salary_Revision.html</span></p>"),p:1,
+ fl:["Look-alike domain 'companyy-hr.com' has an extra letter","An .html attachment can open a fake login page","Asks you to log in with your email password","The salary lure plays on greed and curiosity"]},
+{k:"sms",f:"NXBANK",b:"482915 is your Nexa Bank one-time password, valid for 5 minutes. Never share it with anyone, even bank staff.",p:0,
+ fl:["Matches a login you just started yourself, so it is expected","Contains no link and asks you to do nothing","Warns you not to share the OTP. Never share it, even with a caller who says they are from the bank"]},
+{k:"web",u:"http://free-iphone-winner.shop/claim",b:"<h3>🎉 Congratulations! You are today's winner!</h3><p>Claim your free phone. Only 2 left! Enter your card details to pay Rs 99 shipping.</p><input placeholder='Card number'><p><a class='cta' data-u='http://free-iphone-winner.shop/claim'>Claim now</a></p>",p:1,
+ fl:["Too good to be true: a prize you never entered for","Not secure: http only, with an odd .shop domain","Asks for card details for 'shipping'","Fake scarcity ('only 2 left') pushes you to hurry"]}
+];
+let i=0,s=0,done=0;
+const $=id=>document.getElementById(id),sb=$("sb"),view=$("view");
+function draw(){
+  const x=I[i];$("pos").textContent="Case file "+String(i+1).padStart(2,"0")+" / "+I.length;$("sc").textContent="Score: "+s;
+  $("pb").style.width=(i/I.length*100)+"%";$("fb").style.display="none";$("stamp").style.display="none";$("acts").style.display="flex";done=0;
+  document.querySelectorAll("#acts button").forEach(b=>b.disabled=false);
+  if(x.k=="mail")view.innerHTML=`<div class="dev"><div class="hd"><b>From:</b> ${x.f}<br><b>Subject:</b> ${x.s}</div><div class="bd">${x.b}</div></div>`;
+  else if(x.k=="sms")view.innerHTML=`<div class="phone"><div class="sn">Text message · ${x.f}</div><div class="bub">${x.b}</div></div>`;
+  else view.innerHTML=`<div class="br"><div class="ab"><span>${x.u.startsWith("https")?"🔒":"⚠ Not secure"}</span><span class="ad">${x.u}</span></div><div class="pg">${x.b}</div></div>`;
+}
+view.addEventListener("mouseover",e=>{const a=e.target.closest("[data-u]");if(a){sb.textContent="Link goes to: "+a.dataset.u;sb.style.opacity=1}});
+view.addEventListener("mouseout",()=>sb.style.opacity=0);
+view.addEventListener("click",e=>{const a=e.target.closest("[data-u]");if(a){e.preventDefault();sb.textContent="Link goes to: "+a.dataset.u;sb.style.opacity=1}});
+function ans(g){
+  if(done)return;done=1;const x=I[i],ok=g==x.p;if(ok)s++;const st=$("stamp");st.textContent=x.p?"PHISHING":"LEGITIMATE";st.className=x.p?"bad":"ok";st.style.display="block";
+  document.querySelectorAll("#acts button").forEach(b=>b.disabled=true);
+  $("sc").textContent="Score: "+s;const f=$("fb");f.style.display="block";
+  f.innerHTML=`<b style="color:${ok?"#1f6f4a":"#d9381e"}">${ok?"✔ Correct":"✖ Not quite"}.</b> This one is <b>${x.p?"PHISHING":"LEGITIMATE"}</b>.<ul>${x.fl.map(t=>"<li>"+t+"</li>").join("")}</ul><button class="btn" id="nx">${i==I.length-1?"See my result":"Next case"}</button>`;
+  $("nx").onclick=()=>{i++;i<I.length?draw():fin()};
+}
+$("bp").onclick=()=>ans(1);$("bl").onclick=()=>ans(0);
+function fin(){
+  $("pb").style.width="100%";$("pos").textContent="Finished";view.parentNode.style.display="none";$("acts").style.display="none";$("fb").style.display="none";$("stamp").style.display="none";
+  const pass=s>=7,r=s>=9?"Expert level":s>=7?"Well done":"Keep practising";
+  $("end").innerHTML=`<div class="card"><h3>${r}: ${s} / ${I.length}</h3><p>${pass?"Enter your name to get your completion badge.":"Review the basics above and try again to earn your badge."}</p><p style="margin-top:12px">${pass?"<input class='nm' id='nm' placeholder='Your name'> <button class='btn' id='gb'>Get badge</button>":""} <button class="btn o" id="rt">Retake</button></p><div id="bd"></div></div>`;
+  $("rt").onclick=()=>{i=0;s=0;$("end").innerHTML="";view.parentNode.style.display="block";draw()};
+  if(pass)$("gb").onclick=()=>{const n=($("nm").value||"Learner").replace(/[<>&]/g,"");$("bd").innerHTML=`<div class="badge"><small>CERTIFIED ANALYST</small><h3>Phishing Aware</h3><p>${n}</p><small>SCORE ${s}/${I.length}</small></div>`};
+}
+draw();
+
+</script>
+</body>
+</html>
